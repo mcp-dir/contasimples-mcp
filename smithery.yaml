@@ -1,0 +1,36 @@
+# Smithery configuration for Conector MCP.AI para Conta Simples
+# Schema: https://smithery.ai/docs/build/project-config
+# Remote HTTP MCP — server hosted at https://api.mcp.ai/p_contasimples
+
+name: contasimples-mcp
+displayName: "Conector MCP.AI para Conta Simples"
+description: >
+  Conector não oficial da MCP.AI que liga a sua conta PJ na **Conta Simples** ao Claude, ChatGPT e agentes de IA. Usa a API oficial da Conta Simples com a credencial (API Key e API Secret) que você mesmo gera em https://ib.contasimples.com/integracoes/api/credenciais: extratos bancário e de cartão, saldo, faturas, cartões corporativos (listar/bloquear/desbloquear), categorias, centros de custo, fornecedores, usuários, papéis e convites.
+
+version: 0.1.1
+license: MIT
+homepage: https://github.com/mcp-dir/contasimples-mcp
+repository: https://github.com/mcp-dir/contasimples-mcp
+
+tags:
+  - contasimples
+  - business-banking
+  - corporate-cards
+  - expense-management
+  - finance
+  - brazil
+  - read-write
+
+# Remote HTTP MCP — sem startCommand local (servidor já hospedado)
+startCommand:
+  type: http
+  url: https://api.mcp.ai/p_contasimples
+
+auth:
+  type: oauth2
+  resourceMetadataUrl: https://api.mcp.ai/p_contasimples/.well-known/oauth-protected-resource
+  fallback:
+    type: agent-auth
+    description: >
+      Para clientes sem OAuth 2.1. O agente expõe uma tool authenticate(token).
+      Usuário gera o JWT em https://app.mcp.ai/agent-auth e cola no chat.
